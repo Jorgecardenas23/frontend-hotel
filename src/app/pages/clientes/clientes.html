@@ -1,0 +1,59 @@
+<div class="container">
+
+  <h1>🏨 Sistema de Reservas de Hotel</h1>
+
+  <div class="card">
+
+    <h2>Registrar Cliente</h2>
+
+    <input
+      type="text"
+      placeholder="Nombre completo"
+      [(ngModel)]="nombre">
+
+    <input
+      type="email"
+      placeholder="Correo electrónico"
+      [(ngModel)]="email">
+
+    <button (click)="guardarCliente()">
+      Guardar Cliente
+    </button>
+
+    <p class="mensaje" *ngIf="mensaje">
+      {{ mensaje }}
+    </p>
+
+    <p class="error" *ngIf="error">
+      {{ error }}
+    </p>
+
+  </div>
+
+  <div class="card">
+
+    <h2>Lista de Clientes</h2>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Email</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let c of clientes">
+          <td>{{ c.id }}</td>
+          <td>{{ c.nombre }}</td>
+          <td>{{ c.email }}</td>
+        </tr>
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>
